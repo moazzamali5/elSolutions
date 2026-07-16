@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Creation - EL-Solutions</title>
+    <meta name="description" content="Professional website creation service. Get a custom website designed and developed for your business. Fast delivery, modern design, SEO optimized.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBFfYYvw_wOviIlZtn7sA0L1WQL_UiSKeg",
+            authDomain: "el-solution.firebaseapp.com",
+            databaseURL: "https://el-solution-default-rtdb.firebaseio.com",
+            projectId: "el-solution",
+            storageBucket: "el-solution.firebasestorage.app",
+            messagingSenderId: "152178713026",
+            appId: "1:152178713026:web:b5f7c55194ebc6fb32b65b",
+            measurementId: "G-JHG2M7E9LQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+        const analytics = getAnalytics(app);
+
+        window.firebase = { app, auth, database, analytics };
+    </script>
+    <style>
+        .website-creation-hero {
+            background: linear-gradient(135deg, #000000 0%, #0f1419 50%, #1e3a8a 100%);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: white;
+        }
+        
+        .website-creation-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .website-creation-hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .designer-chat-section {
+            padding: 4rem 0;
+            background: var(--off-white);
+        }
+        
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: var(--navy-blue);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f8fafc;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--border-radius);
+            max-width: 80%;
+        }
+        
+        .message.user {
+            background: var(--gold);
+            color: var(--primary-dark);
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .message.designer {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .message.system {
+            background: var(--navy-blue);
+            color: white;
+            text-align: center;
+            margin: 0 auto;
+            font-size: 0.9rem;
+        }
+        
+        .chat-input-area {
+            padding: 1rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--navy-blue);
+        }
+        
+        .send-btn {
+            background: var(--navy-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .send-btn:hover {
+            background: var(--light-navy);
+        }
+        
+        .auth-section {
+            padding: 2rem;
+            text-align: center;
+            background: #f8fafc;
+        }
+        
+        .auth-form {
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .auth-form input {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--navy-blue);
+        }
+        
+        .auth-btn {
+            background: var(--navy-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .auth-btn:hover {
+            background: var(--light-navy);
+        }
+        
+        .back-to-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--gold);
+            color: var(--primary-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .back-to-home:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+        }
+        
+        .project-info {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-info h4 {
+            color: var(--navy-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .info-item {
+            padding: 0.75rem;
+            background: #f8fafc;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--navy-blue);
+        }
+        
+        .info-item strong {
+            color: var(--text-dark);
+        }
+        
+        .info-item span {
+            color: var(--text-dark-secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="EL Solutions" class="logo-img">
+                <h2>EL Solutions</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#reviews" class="nav-link">Reviews</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="chat.html" class="nav-link">Chat</a>
+                </li>
+            </ul>
+            <div class="nav-cta">
+                <a href="index.html#contact" class="cta-button">Make an Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="website-creation-hero">
+        <div class="container">
+            <h1>Website Creation Service</h1>
+            <p>Let's discuss your vision and create a stunning website that drives results for your business.</p>
+        </div>
+    </section>
+
+    <!-- Designer Chat Section -->
+    <section class="designer-chat-section">
+        <div class="container">
+            <div class="project-info">
+                <h4><i class="fas fa-info-circle"></i> Project Information</h4>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Service:</strong> <span>Website Creation</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Delivery:</strong> <span>5-10 business days</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Starting Price:</strong> <span>Contact for quote</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Includes:</strong> <span>Design, Development, SEO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3><i class="fas fa-user-tie"></i> Chat with Our Web Designer</h3>
+                    <p>Describe your project and get a personalized quote</p>
+                </div>
+                
+                <!-- Authentication Section -->
+                <div class="auth-section" id="authSection">
+                    <h4>Sign in to start your project discussion</h4>
+                    <div class="auth-form" id="authForm">
+                        <input type="email" id="authEmail" placeholder="Your email address" required>
+                        <input type="password" id="authPassword" placeholder="Create a password" required>
+                        <button class="auth-btn" onclick="signIn()">Sign In / Create Account</button>
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text-dark-secondary); font-size: 0.9rem;">
+                        Create an account to save your conversation and receive updates
+                    </p>
+                </div>
+
+                <!-- Chat Interface -->
+                <div id="chatInterface" style="display: none;">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message designer">
+                            <strong>Designer:</strong> Hi! I'm here to help you create an amazing website. Please tell me about your business and what kind of website you're looking for.
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Describe your website project..." maxlength="500">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentUser = null;
+        let chatRef = null;
+
+        // Initialize Firebase when available
+        document.addEventListener('DOMContentLoaded', () => {
+            // Wait for Firebase to be available
+            const checkFirebase = setInterval(() => {
+                if (window.firebase) {
+                    clearInterval(checkFirebase);
+                    initializeChat();
+                }
+            }, 100);
+        });
+
+        function initializeChat() {
+            const { auth, database } = window.firebase;
+            
+            // Listen for auth state changes
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    currentUser = user;
+                    showChatInterface();
+                    loadChatHistory();
+                } else {
+                    showAuthSection();
+                }
+            });
+        }
+
+        async function signIn() {
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const { auth } = window.firebase;
+                const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js');
+                
+                try {
+                    // Try to sign in first
+                    await signInWithEmailAndPassword(auth, email, password);
+                } catch (error) {
+                    if (error.code === 'auth/user-not-found') {
+                        // User doesn't exist, create new account
+                        await createUserWithEmailAndPassword(auth, email, password);
+                    } else {
+                        throw error;
+                    }
+                }
+            } catch (error) {
+                console.error('Authentication error:', error);
+                alert('Authentication failed. Please try again.');
+            }
+        }
+
+        function showAuthSection() {
+            document.getElementById('authSection').style.display = 'block';
+            document.getElementById('chatInterface').style.display = 'none';
+        }
+
+        function showChatInterface() {
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('chatInterface').style.display = 'block';
+        }
+
+        function loadChatHistory() {
+            if (!currentUser) return;
+            
+            const { database } = window.firebase;
+            const { ref, onValue } = window.firebase;
+            
+            chatRef = ref(database, `chats/${currentUser.uid}/website-creation`);
+            
+            onValue(chatRef, (snapshot) => {
+                const messages = snapshot.val();
+                if (messages) {
+                    displayMessages(messages);
+                }
+            });
+        }
+
+        function displayMessages(messages) {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            Object.values(messages).forEach(message => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${message.sender}`;
+                messageDiv.innerHTML = `<strong>${message.sender === 'user' ? 'You' : 'Designer'}:</strong> ${message.text}`;
+                chatMessages.appendChild(messageDiv);
+            });
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message || !currentUser) return;
+            
+            // Add user message to chat
+            addMessageToChat('user', message);
+            input.value = '';
+            
+            // Simulate designer response
+            setTimeout(() => {
+                const responses = [
+                    "That sounds interesting! Can you tell me more about your target audience?",
+                    "Great! What's your budget range for this project?",
+                    "I understand. What features are most important for your website?",
+                    "Perfect! I'll prepare a detailed quote for you. Should I include e-commerce functionality?",
+                    "Excellent! Based on your requirements, I can offer you a custom package. Let me send you the details."
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessageToChat('designer', randomResponse);
+            }, 2000);
+        }
+
+        async function addMessageToChat(sender, text) {
+            if (!currentUser || !chatRef) return;
+            
+            const { push, set } = window.firebase;
+            const newMessageRef = push(chatRef);
+            
+            await set(newMessageRef, {
+                sender: sender,
+                text: text,
+                timestamp: Date.now()
+            });
+        }
+
+        // Handle Enter key in chat input
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

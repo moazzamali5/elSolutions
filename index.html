@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-Solutions - Professional Web & Social Media Services</title>
+    <meta name="description" content="Fast, conversion-driven websites for entrepreneurs. Professional web design, social media management, and paid advertising services. 24h response time, satisfaction guarantee.">
+    <meta name="keywords" content="web design, social media management, paid advertising, website creation, digital marketing, business growth, entrepreneurs">
+    <meta name="author" content="EL-Solutions">
+    <meta property="og:title" content="EL-Solutions - Professional Web & Social Media Services">
+    <meta property="og:description" content="Fast, conversion-driven websites for entrepreneurs. Professional web design, social media management, and paid advertising services.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS for chat notifications -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBFfYYvw_wOviIlZtn7sA0L1WQL_UiSKeg",
+            authDomain: "el-solution.firebaseapp.com",
+            databaseURL: "https://el-solution-default-rtdb.firebaseio.com",
+            projectId: "el-solution",
+            storageBucket: "el-solution.firebasestorage.app",
+            messagingSenderId: "152178713026",
+            appId: "1:152178713026:web:b5f7c55194ebc6fb32b65b",
+            measurementId: "G-JHG2M7E9LQ"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+        const analytics = getAnalytics(app);
+
+        // Make Firebase available globally
+        window.firebase = { app, auth, database, analytics, ref, push, set };
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.png" alt="EL Solutions" class="logo-img">
+                <h2>EL Solutions</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#portfolio" class="nav-link">Portfolio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reviews" class="nav-link">Reviews</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item mobile-cta">
+                    <a href="#contact" class="cta-button">Make an Appointment</a>
+                </li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#contact" class="cta-button">Make an Appointment</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sticky CTA Button -->
+    <div class="sticky-cta">
+        <a href="#contact" class="sticky-cta-btn">
+            <i class="fas fa-rocket"></i>
+            <span>Get Started</span>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        We build <span class="gradient-text">stunning websites</span> that<br>
+                        drive sales & grow your business!
+                    </h1>
+                    <p class="hero-description">
+                        Professional website creation for entrepreneurs and small businesses. Modern, responsive, and conversion-optimized websites that turn visitors into customers.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">
+                            Start Growing Your Business Today
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#services" class="btn-secondary">
+                            View Our Services
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Websites Built</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24h</span>
+                            <span class="stat-label">Response Time</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Satisfaction</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-cards">
+                        <div class="card card-1">
+                            <i class="fab fa-wordpress"></i>
+                            <span>WordPress</span>
+                        </div>
+                        <div class="card card-2">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </div>
+                        <div class="card card-3">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </div>
+                        <div class="card card-4">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">Complete digital solutions for your business growth</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card featured">
+                    <div class="service-badge">Most Popular</div>
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Website Creation</h3>
+                    <p>Transform your business with stunning, high-converting websites that drive sales and growth. Perfect for small businesses, entrepreneurs, e-commerce, and dropshippers.</p>
+                    <ul class="service-features">
+                        <li>Custom design & development</li>
+                        <li>Mobile-responsive & fast loading</li>
+                        <li>SEO optimized for Google ranking</li>
+                        <li>E-commerce & payment integration</li>
+                        <li>24/7 technical support</li>
+                    </ul>
+                    <div class="platform-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/WordPress_blue_logo.svg" alt="WordPress" title="WordPress">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML5" title="HTML5">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS3" title="CSS3">
+                    </div>
+                    <div class="service-timeline">
+                        <i class="fas fa-clock"></i>
+                        <span>Delivery: 5-10 business days</span>
+                    </div>
+                    <a href="#" class="service-btn service-start" data-service="website">Get Started</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h3>Social Media Management</h3>
+                    <p>Complete social media management including content creation, posting, and engagement across all platforms.</p>
+                    <ul class="service-features">
+                        <li>Content planning & creation</li>
+                        <li>Daily posting & engagement</li>
+                        <li>Community management</li>
+                        <li>Analytics & reporting</li>
+                    </ul>
+                    <div class="platform-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" title="Instagram">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" title="Facebook">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/TikTok_logo.svg" alt="TikTok" title="TikTok">
+                    </div>
+                    <div class="service-timeline">
+                        <i class="fas fa-clock"></i>
+                        <span>Delivery: 7-14 days or as discussed</span>
+                    </div>
+                    <a href="#" class="service-btn service-start" data-service="social">Get Started</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Paid Advertising</h3>
+                    <p>Strategic paid advertising campaigns on Facebook, Instagram, and TikTok to drive targeted traffic and conversions.</p>
+                    <ul class="service-features">
+                        <li>Campaign strategy & setup</li>
+                        <li>Ad creative design</li>
+                        <li>Targeting optimization</li>
+                        <li>Performance monitoring</li>
+                    </ul>
+                    <div class="platform-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Ads" title="Facebook Ads">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram Ads" title="Instagram Ads">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/TikTok_logo.svg" alt="TikTok Ads" title="TikTok Ads">
+                    </div>
+                    <div class="service-timeline">
+                        <i class="fas fa-clock"></i>
+                        <span>Delivery: 7-14 days or as discussed</span>
+                    </div>
+                    <a href="#" class="service-btn service-start" data-service="advertising">Get Started</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>One-on-One Online Course</h3>
+                    <p>30-day intensive training program with guaranteed mastery of digital marketing basics. Perfect for business owners who want to learn.</p>
+                    <ul class="service-features">
+                        <li>Personalized 1-on-1 sessions</li>
+                        <li>30-day intensive program</li>
+                        <li>Guaranteed mastery</li>
+                        <li>Lifetime access to materials</li>
+                    </ul>
+                    <div class="service-timeline">
+                        <i class="fas fa-clock"></i>
+                        <span>Duration: 30 days</span>
+                    </div>
+                    <a href="#" class="service-btn service-start" data-service="course">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-subtitle">Real results from real businesses</p>
+            </div>
+            <div class="reviews-summary">
+                <div class="rating-display">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="rating-text">5.0 (12 reviews)</span>
+                </div>
+                <a href="#contact" class="write-review-btn">Write a Review</a>
+            </div>
+            <div class="reviews-marquee">
+                <div class="marquee-track">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="Yassine M.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Yassine M.</h4>
+                                <span class="review-date">🇳🇱 Netherlands</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 days ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Working with EL Solutions was an absolutely amazing experience! From start to finish, their professionalism, expertise, and dedication were top-notch. They delivered exactly what I needed for my business website - 6 pages with WhatsApp integration. The total cost fell in the €600–€900 range and the project was launched in just 6 days. Since then, my inquiries have increased significantly. I highly recommend their services to anyone looking for quality web development."</p>
+                    <button class="see-more-btn" onclick="toggleReview(this)">See more</button>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€600–€900</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">6 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Jamila B.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Jamila B.</h4>
+                                <span class="review-date">🇩🇪 Germany</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 week ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Social Media Management (IG + FB). Monthly plan €250–€450 range. They handle posts — engagement doubled."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€250–€450</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">1 month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Ahmed K.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Ahmed K.</h4>
+                                <span class="review-date">🇫🇷 France</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 weeks ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paid Advertising (IG + TikTok). Test budget €300–€600 range. Clear reporting — leads got cheaper."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€300–€600</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">2 weeks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Sarah L.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Sarah L.</h4>
+                                <span class="review-date">🇬🇧 United Kingdom</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">3 weeks ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"One-on-One Course. 30-day program €400–€600 range. Learned digital marketing basics — now running my own ads."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€400–€600</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">30 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Mike R.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Mike R.</h4>
+                                <span class="review-date">🇮🇹 Italy</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 month ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Website Creation for restaurant. 4 pages with online ordering. Total €500–€800 range — bookings up 60%."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€500–€800</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">5 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" alt="Lisa T.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Lisa T.</h4>
+                                <span class="review-date">🇪🇸 Spain</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 month ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Social Media Management for beauty salon. Monthly €200–€400 range. Content looks professional — clients love it."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€200–€400</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">1 month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Carlos M.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Carlos M.</h4>
+                                <span class="review-date">🇵🇹 Portugal</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 months ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paid Advertising for fitness business. Budget €400–€700 range. Great ROI — cost per client dropped 40%."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€400–€700</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">3 weeks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- duplicate set for seamless scroll -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="Yassine M.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Yassine M.</h4>
+                                <span class="review-date">🇳🇱 Netherlands</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 days ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Working with EL Solutions was an absolutely amazing experience! From start to finish, their professionalism, expertise, and dedication were top-notch. They delivered exactly what I needed for my business website - 6 pages with WhatsApp integration. The total cost fell in the €600–€900 range and the project was launched in just 6 days. Since then, my inquiries have increased significantly. I highly recommend their services to anyone looking for quality web development."</p>
+                    <button class="see-more-btn" onclick="toggleReview(this)">See more</button>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€600–€900</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">6 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face" alt="Jamila B.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Jamila B.</h4>
+                                <span class="review-date">🇩🇪 Germany</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 week ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Social Media Management (IG + FB). Monthly plan €250–€450 range. They handle posts — engagement doubled."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€250–€450</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">1 month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Ahmed K.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Ahmed K.</h4>
+                                <span class="review-date">🇫🇷 France</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 weeks ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paid Advertising (IG + TikTok). Test budget €300–€600 range. Clear reporting — leads got cheaper."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€300–€600</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">2 weeks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Sarah L.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Sarah L.</h4>
+                                <span class="review-date">🇬🇧 United Kingdom</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">3 weeks ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"One-on-One Course. 30-day program €400–€600 range. Learned digital marketing basics — now running my own ads."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€400–€600</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">30 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face" alt="Mike R.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Mike R.</h4>
+                                <span class="review-date">🇮🇹 Italy</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 month ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Website Creation for restaurant. 4 pages with online ordering. Total €500–€800 range — bookings up 60%."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€500–€800</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">5 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face" alt="Lisa T.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Lisa T.</h4>
+                                <span class="review-date">🇪🇸 Spain</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">1 month ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Social Media Management for beauty salon. Monthly €200–€400 range. Content looks professional — clients love it."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€200–€400</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">1 month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Carlos M.">
+                            </div>
+                            <div class="reviewer-details">
+                                <h4>Carlos M.</h4>
+                                <span class="review-date">🇵🇹 Portugal</span>
+                            </div>
+                        </div>
+                        <div class="review-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5</span>
+                            <span class="review-date">2 months ago</span>
+                        </div>
+                    </div>
+                    <p class="review-text">"Paid Advertising for fitness business. Budget €400–€700 range. Great ROI — cost per client dropped 40%."</p>
+                    <div class="review-service-details">
+                        <div class="service-detail">
+                            <span class="service-detail-label">Price</span>
+                            <span class="service-detail-value">€400–€700</span>
+                        </div>
+                        <div class="service-detail">
+                            <span class="service-detail-label">Duration</span>
+                            <span class="service-detail-value">3 weeks</span>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-text">
+                    <h2>Our Client Guarantee</h2>
+                    <p>We're so confident in our services that we offer a 24-hour satisfaction guarantee. If you're not completely satisfied with our work, you can request a full refund within 24 hours of service delivery.</p>
+                    <div class="guarantee-features">
+                        <div class="guarantee-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>24-hour refund guarantee</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Payment before service begins</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <i class="fas fa-handshake"></i>
+                            <span>Serious clients only</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="guarantee-visual">
+                    <div class="guarantee-badge">
+                        <i class="fas fa-award"></i>
+                        <span>100% Satisfaction Guaranteed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ready to Get Started?</h2>
+                <p class="section-subtitle">Let's build your online presence together</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Ready to transform your business with professional web and social media services? Contact us today for a free consultation.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>elsolutionsagency@hotmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Response within 24 hours</span>
+                        </div>
+                    </div>
+                    <div class="contact-cta">
+                        <a href="mailto:elsolutionsagency@hotmail.com" class="btn-primary">
+                            Contact Us Now
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <select id="service" name="service" required>
+                                <option value="">Select a Service</option>
+                                <option value="website">Website Creation</option>
+                                <option value="social">Social Media Management</option>
+                                <option value="advertising">Paid Advertising</option>
+                                <option value="course">One-on-One Course</option>
+                                <option value="consultation">Free Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" placeholder="Tell us about your project" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            Send Message
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="EL-Solutions" class="footer-logo-img">
+                        <h3>EL-Solutions</h3>
+                    </div>
+                    <p>Professional web and social media services for growing businesses.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Website Creation</a></li>
+                        <li><a href="#services">Social Media Management</a></li>
+                        <li><a href="#services">Paid Advertising</a></li>
+                        <li><a href="#services">Online Course</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> elsolutionsagency@hotmail.com</p>
+                        <p><i class="fas fa-clock"></i> 24h Response Time</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Email Capture Section -->
+            <div class="email-capture">
+                <div class="email-capture-content">
+                    <h3>Stay Updated with EL-Solutions</h3>
+                    <p>Get exclusive tips, case studies, and special offers delivered to your inbox.</p>
+                    <form class="email-form" action="#" method="post">
+                        <div class="email-input-group">
+                            <input type="email" name="email" placeholder="Enter your email address" required>
+                            <button type="submit" class="email-submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Subscribe
+                            </button>
+                        </div>
+                        <p class="email-privacy">We respect your privacy. Unsubscribe at any time.</p>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 EL-Solutions. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Access Button -->
+    <div class="chat-access">
+        <a href="chat.html" class="chat-access-btn">
+            <i class="fas fa-comments"></i>
+            <span>Chat Support</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Service Forms Modal -->
+    <div id="serviceFormModal" class="service-password-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:10000;align-items:center;justify-content:center;padding:20px;">
+        <div class="password-modal-content" style="position:relative;max-width:720px;width:95%;max-height:90vh;overflow-y:auto;background:linear-gradient(135deg,#000000 0%, #0f1419 50%);padding:2rem 1.25rem;border-radius:20px;border:2px solid rgba(212,175,55,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.5),0 0 50px rgba(212,175,55,0.2);">
+            <button type="button" onclick="closeServiceForm()" aria-label="Close"
+                style="position:absolute;top:10px;right:10px;background:transparent;border:1px solid rgba(212,175,55,0.4);color:#d4af37;padding:4px 10px;border-radius:10px;cursor:pointer;">
+                &times;
+            </button>
+            <h3 id="serviceFormTitle">Service Request</h3>
+            <p style="margin-bottom:1rem;color:rgba(255,255,255,0.8)">Fill your requirements. We'll respond within 24h.</p>
+            <form id="serviceRequestForm">
+                <input type="hidden" id="serviceType" name="serviceType">
+                <div class="form-group">
+                    <input type="text" id="clientName" name="clientName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="clientEmail" name="clientEmail" placeholder="Your Email" required>
+                </div>
+                <div class="form-group" id="websiteFields" style="display:none;">
+                    <div class="form-group">
+                        <input type="text" id="businessType" placeholder="Business type (e.g., Restaurant, E‑commerce)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="numPages" min="1" max="100" placeholder="Estimated number of pages" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="features" placeholder="Key features (e.g., bookings, payments)">
+                    </div>
+                </div>
+                <div class="form-group" id="socialFields" style="display:none;">
+                    <div class="form-group">
+                        <input type="text" id="platforms" placeholder="Platforms (Instagram, Facebook, TikTok)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="postingFrequency" placeholder="Posting frequency (e.g., 3/week)">
+                    </div>
+                </div>
+                <div class="form-group" id="adsFields" style="display:none;">
+                    <div class="form-group">
+                        <input type="text" id="adGoals" placeholder="Ad goals (sales, leads, traffic)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="adPlatforms" placeholder="Ad platforms (FB/IG/TikTok/Google)">
+                    </div>
+                </div>
+                <div class="form-group" id="courseFields" style="display:none;">
+                    <div class="form-group">
+                        <input type="text" id="experienceLevel" placeholder="Your current experience level" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="topics" placeholder="Topics you want to focus on">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="budget" placeholder="Budget (USD)" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="details" rows="5" placeholder="Describe your requirements in detail" required></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" class="modal-btn secondary" onclick="closeServiceForm()">Cancel</button>
+                    <button type="submit" class="modal-btn primary" id="submitServiceRequestBtn">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+    // Service request modal logic
+    // Attach click listeners to Get Started buttons
+    document.addEventListener('DOMContentLoaded', ()=>{
+        const starters = document.querySelectorAll('.service-start');
+        starters.forEach(a=>{
+            a.addEventListener('click', (e)=>{
+                e.preventDefault();
+                const service = a.getAttribute('data-service');
+                openServiceForm(service);
+            });
+        });
+    });
+    function openServiceForm(service){
+        const modal = document.getElementById('serviceFormModal');
+        const title = document.getElementById('serviceFormTitle');
+        const serviceInput = document.getElementById('serviceType');
+        serviceInput.value = service;
+        const map = {website:'Website Creation', social:'Social Media Management', advertising:'Paid Advertising', course:'One-on-One Course'};
+        title.textContent = `${map[service]} - Request`;
+        // toggle service-specific fields
+        document.getElementById('websiteFields').style.display = service==='website' ? 'block':'none';
+        document.getElementById('socialFields').style.display = service==='social' ? 'block':'none';
+        document.getElementById('adsFields').style.display = service==='advertising' ? 'block':'none';
+        document.getElementById('courseFields').style.display = service==='course' ? 'block':'none';
+        modal.classList.add('show');
+        modal.style.display='flex';
+    }
+    function closeServiceForm(){
+        const modal = document.getElementById('serviceFormModal');
+        modal.classList.remove('show');
+        modal.style.display='none';
+        document.getElementById('serviceRequestForm').reset();
+    }
+    
+    // Submit to Firebase requests/{service}/
+    document.getElementById('serviceRequestForm').addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const btn = document.getElementById('submitServiceRequestBtn');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+        try{
+            const service = document.getElementById('serviceType').value;
+            const payload = {
+                serviceType: service,
+                clientName: document.getElementById('clientName').value.trim(),
+                clientEmail: document.getElementById('clientEmail').value.trim(),
+                budget: document.getElementById('budget').value.trim(),
+                details: document.getElementById('details').value.trim(),
+                createdAt: Date.now(),
+                status: 'pending'
+            };
+            if(service==='website'){
+                payload.businessType = document.getElementById('businessType').value.trim();
+                payload.numPages = Number(document.getElementById('numPages').value);
+                payload.features = document.getElementById('features').value.trim();
+            } else if(service==='social'){
+                payload.platforms = document.getElementById('platforms').value.trim();
+                payload.postingFrequency = document.getElementById('postingFrequency').value.trim();
+            } else if(service==='advertising'){
+                payload.adGoals = document.getElementById('adGoals').value.trim();
+                payload.adPlatforms = document.getElementById('adPlatforms').value.trim();
+            } else if(service==='course'){
+                payload.experienceLevel = document.getElementById('experienceLevel').value.trim();
+                payload.topics = document.getElementById('topics').value.trim();
+            }
+            const reqRef = window.firebase.ref(window.firebase.database, `requests/${service}`);
+            const newRef = window.firebase.push(reqRef);
+            await window.firebase.set(newRef, payload);
+            closeServiceForm();
+            alert('Request submitted. We will contact you within 24h.');
+        }catch(err){
+            console.error('Submit request failed', err);
+            alert('Failed to submit. Please try again.');
+        }finally{
+            btn.disabled = false;
+            btn.textContent = 'Submit Request';
+        }
+    });
+
+    // Review card functionality
+    function toggleReview(button) {
+        const card = button.closest('.review-card');
+        const text = card.querySelector('.review-text');
+        
+        if (card.classList.contains('expanded')) {
+            card.classList.remove('expanded');
+            text.classList.add('truncated');
+            button.textContent = 'See more';
+        } else {
+            card.classList.add('expanded');
+            text.classList.remove('truncated');
+            button.textContent = 'See less';
+        }
+    }
+
+    // Initialize review cards with truncated text
+    document.addEventListener('DOMContentLoaded', function() {
+        const reviewCards = document.querySelectorAll('.review-card');
+        reviewCards.forEach(card => {
+            const text = card.querySelector('.review-text');
+            if (text && text.textContent.length > 150) {
+                text.classList.add('truncated');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
